@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LongTwinEarsAxLab</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f4f9;
+      --surface: #ffffff;
+      --border: #e0dcea;
+      --accent: #6c5ce7;
+      --accent-light: #5a4bd1;
+      --text: #1e1b30;
+      --text-muted: #6b6880;
+      --radius: 12px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(245, 244, 249, 0.9);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-light);
+    }
+
+    .logo img {
+      height: 32px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 7rem 2rem 5rem;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(124, 106, 247, 0.12);
+      border: 1px solid rgba(124, 106, 247, 0.3);
+      color: var(--accent-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, var(--accent-light), #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* SECTION */
+    section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* PHILOSOPHY CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: rgba(124, 106, 247, 0.4); }
+
+    .card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    /* APPS */
+    .app-placeholder {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .app-placeholder p {
+      font-size: 0.9rem;
+    }
+
+    .coming-soon {
+      display: inline-block;
+      background: rgba(124, 106, 247, 0.1);
+      border: 1px solid rgba(124, 106, 247, 0.25);
+      color: var(--accent-light);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="logo">
+      <img src="icon.png" alt="LongTwinEarsAxLab icon">
+      LongTwinEarsAxLab
+    </span>
+    <a href="mailto:ba079069ba079069@gmail.com">Contact</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Indie App Studio</div>
+    <h1>日常をちょっと<br><span>便利にする</span>アプリを。</h1>
+    <p>LongTwinEarsAxLab は、個人の日々の課題に寄り添うアプリを一人で作り続けるインディースタジオです。</p>
+  </div>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="section-label">About</div>
+    <h2>つくる人について</h2>
+    <p>千葉在住のPMスペシャリストが、週末と夜の時間を使ってアプリを開発しています。大きな機能より、ひとつのことをちゃんと解決するプロダクトを目指しています。</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>欲しいから、作る</h3>
+        <p>「これがないと困る」より「あったらいいな」から始める。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <h3>シンプル & 安心</h3>
+        <p>必要な機能だけを、わかりやすく。余計なものは入れない。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌱</div>
+        <h3>小さく育てる</h3>
+        <p>完璧より継続。使う人の声を聞きながら少しずつ磨く。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPS -->
+  <section>
+    <div class="section-label">Apps</div>
+    <h2>リリース予定のアプリ</h2>
+    <p>現在、最初のアプリを開発中です。もうしばらくお待ちください。</p>
+
+    <div class="app-placeholder">
+      <div class="coming-soon">Coming Soon</div>
+      <p>アプリ情報は公開次第こちらに掲載します。</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 LongTwinEarsAxLab &nbsp;|&nbsp; <a href="mailto:ba079069ba079069@gmail.com">お問い合わせ</a></p>
+  </footer>
+
+</body>
+</html>
